@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Characters | Everdark</title>
+  <link rel="stylesheet" href="idk.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Staatliches&display=swap" rel="stylesheet">
+</head>
+<body class="landing-page">
+  <div class="backbflex">
+    <a class="backbutton" href="index.html" aria-label="Back to Everdark">&lt;</a>
+  </div>
+  <main class="landing-site characters-page">
+    <section class="characters-select-layout is-entering" aria-label="Character selection">
+      <article class="character-profile" id="character-profile" aria-live="polite" hidden>
+        <div class="character-profile-art" id="character-art" role="img" aria-label="">
+          <img class="character-profile-image" id="character-art-image" alt="" hidden>
+          <span class="character-art-label" id="character-art-label"></span>
+        </div>
+        <div class="character-profile-lore">
+          <h2 id="character-name"></h2>
+          <div class="character-lore-blocks">
+            <section class="character-lore-block">
+              <h3 id="character-lore-background-title">Background</h3>
+              <p id="character-lore-background"></p>
+            </section>
+            <section class="character-lore-block">
+              <h3 id="character-lore-personality-title">Personality</h3>
+              <p id="character-lore-personality"></p>
+            </section>
+            <section class="character-lore-block">
+              <h3 id="character-lore-rumors-title">Rumors</h3>
+              <p id="character-lore-rumors"></p>
+            </section>
+          </div>
+        </div>
+      </article>
+
+      <div class="characters-grid" aria-label="Available characters">
+        <p class="character-select-prompt" id="character-select-prompt">Choose your character</p>
+        <button class="character-select-card" type="button" data-name="Skin Reaver" data-image="skin_reaver_portrait.png" data-lore-background="The Skin Reaver appears where the last lanterns give way to the dark. No record agrees on its origin; scattered accounts describe a tall figure wrapped in weathered hides and bound with old chains. The name is not its own. It was given by frightened travelers who found the creature watching from just beyond the edge of their campfire." data-lore-personality="It rarely rushes toward its prey. Instead, it waits at the edge of sight, learning a person's habits and following at a distance. A missing torch, a moved trail marker, or a familiar voice from the wrong direction may be its only warning. Whether it is cunning or simply patient remains unknown." data-lore-rumors="Some claim the Reaver gathers names from lost travelers and whispers them beneath the floorboards of the Ravens Rest. Others insist its chains can be heard long before it appears, but only by those who have already been marked. No two witnesses describe the same eyes behind its mask." data-art="Skin Reaver portrait" aria-label="Skin Reaver" aria-pressed="false">
+          <span class="character-card-art" aria-hidden="true"><img class="character-tile-image" src="skinreaver_small_portrait.png" alt=""></span>
+          <span class="character-select-name">Skin Reaver</span>
+        </button>
+        <button class="character-select-card" type="button" data-name="Character 02" data-lore-background="Background placeholder for Character 02." data-lore-personality="Personality placeholder for Character 02." data-lore-rumors="Rumors placeholder for Character 02." data-art="Character 02 portrait slot" aria-pressed="false">
+          <span class="character-card-art" aria-hidden="true"><span class="character-art-label">ART SLOT</span></span>
+          <span class="character-select-name">Character 02</span>
+        </button>
+        <button class="character-select-card" type="button" data-name="Character 03" data-lore-background="Background placeholder for Character 03." data-lore-personality="Personality placeholder for Character 03." data-lore-rumors="Rumors placeholder for Character 03." data-art="Character 03 portrait slot" aria-pressed="false">
+          <span class="character-card-art" aria-hidden="true"><span class="character-art-label">ART SLOT</span></span>
+          <span class="character-select-name">Character 03</span>
+        </button>
+        <button class="character-select-card" type="button" data-name="Character 04" data-lore-background="Background placeholder for Character 04." data-lore-personality="Personality placeholder for Character 04." data-lore-rumors="Rumors placeholder for Character 04." data-art="Character 04 portrait slot" aria-pressed="false">
+          <span class="character-card-art" aria-hidden="true"><span class="character-art-label">ART SLOT</span></span>
+          <span class="character-select-name">Character 04</span>
+        </button>
+        <button class="character-select-card" type="button" data-name="Character 05" data-lore-background="Background placeholder for Character 05." data-lore-personality="Personality placeholder for Character 05." data-lore-rumors="Rumors placeholder for Character 05." data-art="Character 05 portrait slot" aria-pressed="false">
+          <span class="character-card-art" aria-hidden="true"><span class="character-art-label">ART SLOT</span></span>
+          <span class="character-select-name">Character 05</span>
+        </button>
+        <button class="character-select-card" type="button" data-name="Character 06" data-lore-background="Background placeholder for Character 06." data-lore-personality="Personality placeholder for Character 06." data-lore-rumors="Rumors placeholder for Character 06." data-art="Character 06 portrait slot" aria-pressed="false">
+          <span class="character-card-art" aria-hidden="true"><span class="character-art-label">ART SLOT</span></span>
+          <span class="character-select-name">Character 06</span>
+        </button>
+        <button class="character-select-card" type="button" data-name="Character 07" data-lore-background="Background placeholder for Character 07." data-lore-personality="Personality placeholder for Character 07." data-lore-rumors="Rumors placeholder for Character 07." data-art="Character 07 portrait slot" aria-pressed="false">
+          <span class="character-card-art" aria-hidden="true"><span class="character-art-label">ART SLOT</span></span>
+          <span class="character-select-name">Character 07</span>
+        </button>
+        <button class="character-select-card" type="button" data-name="Character 08" data-lore-background="Background placeholder for Character 08." data-lore-personality="Personality placeholder for Character 08." data-lore-rumors="Rumors placeholder for Character 08." data-art="Character 08 portrait slot" aria-pressed="false">
+          <span class="character-card-art" aria-hidden="true"><span class="character-art-label">ART SLOT</span></span>
+          <span class="character-select-name">Character 08</span>
+        </button>
+        <button class="character-select-card" type="button" data-name="Character 09" data-lore-background="Background placeholder for Character 09." data-lore-personality="Personality placeholder for Character 09." data-lore-rumors="Rumors placeholder for Character 09." data-art="Character 09 portrait slot" aria-pressed="false">
+          <span class="character-card-art" aria-hidden="true"><span class="character-art-label">ART SLOT</span></span>
+          <span class="character-select-name">Character 09</span>
+        </button>
+        <button class="character-select-card" type="button" data-name="Character 10" data-lore-background="Background placeholder for Character 10." data-lore-personality="Personality placeholder for Character 10." data-lore-rumors="Rumors placeholder for Character 10." data-art="Character 10 portrait slot" aria-pressed="false">
+          <span class="character-card-art" aria-hidden="true"><span class="character-art-label">ART SLOT</span></span>
+          <span class="character-select-name">Character 10</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const characterCards = document.querySelectorAll(".character-select-card");
+    const characterSelection = document.querySelector(".characters-select-layout");
+    const characterGrid = document.querySelector(".characters-grid");
+    const characterProfile = document.querySelector("#character-profile");
+    const characterSelectPrompt = document.querySelector("#character-select-prompt");
+    const characterArt = document.querySelector("#character-art");
+    const characterArtImage = document.querySelector("#character-art-image");
+    const characterArtLabel = document.querySelector("#character-art-label");
+    const characterName = document.querySelector("#character-name");
+    const rosterPortraits = [
+      { name: "Skin Reaver", tile: "skinreaver_small_portrait.png", profile: "skin_reaver_portrait.png" },
+      { name: "Adamancipator", tile: "adamancipator.jpg", profile: "adamancipator.jpg" },
+      { name: "Miller", tile: "miller.jpg", profile: "miller.jpg" },
+      { name: "Will", tile: "will.jpg", profile: "will.jpg" }
+    ];
+
+    characterCards.forEach((card, index) => {
+      const character = rosterPortraits[index];
+      const art = card.querySelector(".character-card-art");
+      card.querySelector(".character-select-name").remove();
+
+      if (character) {
+        card.dataset.name = character.name;
+        card.dataset.image = character.profile;
+        card.dataset.art = `${character.name} portrait`;
+        card.setAttribute("aria-label", character.name);
+
+        const image = document.createElement("img");
+        image.className = "character-tile-image";
+        image.src = character.tile;
+        image.alt = "";
+        art.replaceChildren(image);
+      } else {
+        card.setAttribute("aria-label", card.dataset.name);
+        const questionMark = art.querySelector(".character-art-label");
+        questionMark.textContent = "?";
+        questionMark.classList.add("character-slot-question");
+      }
+    });
+
+    const loreBlocks = [
+      {
+        heading: document.querySelector("#character-lore-background-title"),
+        element: document.querySelector("#character-lore-background"),
+        dataKey: "loreBackground"
+      },
+      {
+        heading: document.querySelector("#character-lore-personality-title"),
+        element: document.querySelector("#character-lore-personality"),
+        dataKey: "lorePersonality"
+      },
+      {
+        heading: document.querySelector("#character-lore-rumors-title"),
+        element: document.querySelector("#character-lore-rumors"),
+        dataKey: "loreRumors"
+      }
+    ];
+
+    function renderLoreLines(element, text, copyDelay, lineOffset) {
+      const words = text.trim().split(/\s+/).filter(Boolean);
+      const wordSpans = words.map((word) => {
+        const span = document.createElement("span");
+        span.textContent = word;
+        return span;
+      });
+      const lines = [];
+
+      element.replaceChildren();
+      wordSpans.forEach((span, index) => {
+        element.append(span);
+        if (index < wordSpans.length - 1) {
+          element.append(document.createTextNode(" "));
+        }
+      });
+
+      wordSpans.forEach((span) => {
+        const top = Math.round(span.getBoundingClientRect().top);
+        let line = lines[lines.length - 1];
+        if (!line || line.top !== top) {
+          line = { top, words: [] };
+          lines.push(line);
+        }
+        line.words.push(span.textContent);
+      });
+
+      element.replaceChildren(...lines.map((line, index) => {
+        const span = document.createElement("span");
+        span.className = "character-lore-line";
+        span.textContent = line.words.join(" ");
+        span.style.animationDelay = `${copyDelay + 160 + (lineOffset + index) * 320}ms`;
+        return span;
+      }));
+
+      return lines.length;
+    }
+
+    characterCards.forEach((card) => {
+      card.addEventListener("click", () => {
+        const firstSelection = !characterSelection.classList.contains("has-selection");
+        const gridStartTop = firstSelection ? characterGrid.getBoundingClientRect().top : 0;
+        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const portraitDelay = firstSelection && !reducedMotion ? 950 : 0;
+        const copyDelay = portraitDelay + (reducedMotion ? 0 : 650);
+
+        characterCards.forEach((item) => item.setAttribute("aria-pressed", "false"));
+        card.setAttribute("aria-pressed", "true");
+        characterSelection.classList.remove("is-entering");
+        characterSelection.classList.add("has-selection");
+        characterSelectPrompt.setAttribute("aria-hidden", "true");
+        characterProfile.hidden = false;
+        characterProfile.classList.remove("is-visible");
+        characterProfile.style.setProperty("--portrait-delay", `${portraitDelay}ms`);
+        characterProfile.style.setProperty("--copy-delay", `${copyDelay}ms`);
+        characterName.textContent = card.dataset.name;
+        let lineOffset = 0;
+        loreBlocks.forEach((block) => {
+          block.heading.style.animationDelay = `${copyDelay + 120 + lineOffset * 320}ms`;
+          lineOffset += renderLoreLines(block.element, card.dataset[block.dataKey], copyDelay, lineOffset);
+        });
+        const imageSource = card.dataset.image;
+        characterArt.classList.toggle("has-image", Boolean(imageSource));
+        characterArtImage.hidden = !imageSource;
+        characterArtLabel.hidden = Boolean(imageSource);
+        characterArtLabel.textContent = imageSource ? "" : card.dataset.art;
+        if (imageSource) {
+          characterArtImage.src = imageSource;
+        } else {
+          characterArtImage.removeAttribute("src");
+        }
+        characterArt.setAttribute("aria-label", imageSource ? `${card.dataset.name} portrait` : `${card.dataset.name} portrait placeholder`);
+        void characterProfile.offsetWidth;
+
+        if (firstSelection && !reducedMotion) {
+          const gridDistance = characterGrid.getBoundingClientRect().top - gridStartTop;
+          if (gridDistance > 0) {
+            characterGrid.animate(
+              [
+                { transform: `translateY(${-gridDistance}px)` },
+                { transform: "translateY(0)" }
+              ],
+              { duration: 650, easing: "cubic-bezier(0.2, 0.75, 0.25, 1)" }
+            );
+          }
+        }
+
+        characterProfile.classList.add("is-visible");
+      });
+    });
+  </script>
+</body>
+</html>
