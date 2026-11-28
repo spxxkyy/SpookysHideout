@@ -37,10 +37,13 @@ jobs:
               f.write(message)
           EOF
 
-      - name: Send Devlog to Discord
+            - name: Send Devlog to Discord
         env:
           WEBHOOK: ${{ secrets.DISCORD_WEBHOOK_URL }}
         run: |
+          echo "Message size:"
+          wc -c discord_message.txt
+
           python3 <<EOF
           import json
           import urllib.request
@@ -56,8 +59,13 @@ jobs:
           req = urllib.request.Request(
               os.environ["WEBHOOK"],
               data=data,
-              headers={"Content-Type": "application/json"}
+              headers={
+                  "Content-Type": "application/json",
+                  "User-Agent": "Everdark-Devlog-Bot"
+              }
           )
 
-          urllib.request.urlopen(req)
+          response = urllib.request.urlopen(req)
+
+          print(response.status)
           EOF
