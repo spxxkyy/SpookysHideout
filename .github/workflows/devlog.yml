@@ -42,7 +42,7 @@ jobs:
           echo "Message size:"
           wc -c discord_message.txt
 
-     - name: Send Devlog to Discord
+      - name: Send Devlog to Discord
         env:
           WEBHOOK: ${{ secrets.DISCORD_WEBHOOK_URL }}
         run: |
@@ -62,7 +62,7 @@ jobs:
                       "description": message,
                       "url": "https://YOUR-WEBSITE-LINK-HERE",
                       "footer": {
-                          "text": "Everdark Development"
+                          "text": "🕯️ Recorded by the Tavern Keeper | Everdark"
                       }
                   }
               ]
