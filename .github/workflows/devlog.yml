@@ -10,52 +10,25 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout repository
+      - name: Checkout repo
         uses: actions/checkout@v4
 
-      - name: Install BeautifulSoup
-        run: |
-          python3 -m pip install beautifulsoup4
-
-      - name: Extract newest devlog
-        run: |
-          python3 <<EOF
-          from bs4 import BeautifulSoup
-
-          with open("devlog.html", encoding="utf-8") as f:
-              soup = BeautifulSoup(f.read(), "html.parser")
-
-          dates = soup.find_all("p", class_="date")
-          logs = soup.find_all("p", class_="log")
-
-          newest_date = dates[-1].get_text(strip=True)
-          newest_log = logs[-1].get_text("\n", strip=True)
-
-          message = f"📖 **Everdark Development Journal**\n\n🕯️ {newest_date}\n\n{newest_log}"
-
-          with open("discord_message.txt", "w", encoding="utf-8") as f:
-              f.write(message)
-          EOF
-
-      - name: Send to Discord
+      - name: Check webhook secret
         env:
           WEBHOOK: ${{ secrets.DISCORD_WEBHOOK_URL }}
         run: |
-          python3 <<EOF
-          import json
-          import urllib.request
-          import os
+          if [ -z "$WEBHOOK" ]; then
+            echo "❌ SECRET IS EMPTY"
+            exit 1
+          else
+            echo "✅ SECRET EXISTS"
+          fi
 
-          with open("discord_message.txt", encoding="utf-8") as f:
-              message = f.read()
-
-          data = json.dumps({"content": message}).encode("utf-8")
-
-          req = urllib.request.Request(
-              os.environ["WEBHOOK"],
-              data=data,
-              headers={"Content-Type": "application/json"}
-          )
-
-          urllib.request.urlopen(req)
-          EOF
+      - name: Test Discord webhook
+        env:
+          WEBHOOK: ${{ secrets.DISCORD_WEBHOOK_URL }}
+        run: |
+          curl \
+          -H "Content-Type: application/json" \
+          -d '{"content":"🕯️ Everdark webhook test successful"}' \
+          "$WEBHOOK"
