@@ -31,7 +31,7 @@ jobs:
           newest_date = dates[-1].get_text(strip=True)
           newest_log = logs[-1].get_text("\n", strip=True)
 
-          message = f"📖 **Everdark Development Journal**\n\n🕯️ {newest_date}\n\n{newest_log}"
+          message = f"🕯️ {newest_date}\n\n{newest_log}"
 
           with open("discord_message.txt", "w", encoding="utf-8") as f:
               f.write(message)
@@ -55,7 +55,16 @@ jobs:
               message = f.read()
 
           data = json.dumps({
-              "content": message
+              "username": "The Tavern Keeper",
+              "embeds": [
+                  {
+                      "title": "📖 Everdark Development Journal",
+                      "description": message,
+                      "footer": {
+                          "text": "Website: https://spookyshideout.spookyy.workers.dev/"
+                      }
+                  }
+              ]
           }).encode("utf-8")
 
           req = urllib.request.Request(
