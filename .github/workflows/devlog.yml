@@ -37,13 +37,15 @@ jobs:
               f.write(message)
           EOF
 
-            - name: Send Devlog to Discord
-        env:
-          WEBHOOK: ${{ secrets.DISCORD_WEBHOOK_URL }}
+      - name: Check message length
         run: |
           echo "Message size:"
           wc -c discord_message.txt
 
+      - name: Send Devlog to Discord
+        env:
+          WEBHOOK: ${{ secrets.DISCORD_WEBHOOK_URL }}
+        run: |
           python3 <<EOF
           import json
           import urllib.request
@@ -67,5 +69,5 @@ jobs:
 
           response = urllib.request.urlopen(req)
 
-          print(response.status)
+          print("Discord response:", response.status)
           EOF
