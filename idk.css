@@ -630,14 +630,12 @@
 }
 
 .release-block h2,
-.donation-block h2,
 .devlog-band h2 {
   margin: 0;
   font-size: clamp(1.4rem, 3vw, 1.95rem);
 }
 
 .release-block p,
-.donation-block p,
 .devlog-band p {
   margin: 12px auto 0;
   max-width: 760px;
@@ -645,27 +643,6 @@
   line-height: 1.42;
   letter-spacing: 0.015em;
   color: var(--muted);
-}
-
-.donation-block {
-  max-width: 860px;
-  margin: 0 auto;
-  padding: 18px 0 36px;
-  text-align: center;
-}
-
-.donation-link {
-  display: inline-block;
-  margin-top: 16px;
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 4px;
-  font-size: clamp(0.95rem, 2.2vw, 1.06rem);
-  letter-spacing: 0.015em;
-}
-
-.donation-link:hover {
-  opacity: 0.82;
 }
 
 .devlog-band {
@@ -695,12 +672,25 @@
 }
 
 .footer-contact-block {
-  margin-top: 0;
+  margin-top: 18px;
   padding-top: 14px;
   width: min(560px, 92%);
-  border-top: 1px solid rgba(255, 255, 255, 0.3);
   margin-left: auto;
   margin-right: auto;
+}
+
+.footer-social-block {
+  width: min(560px, 92%);
+  margin: 0 auto;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.footer-social-label {
+  margin: 0;
+  font-size: clamp(0.95rem, 2vw, 1.05rem);
+  letter-spacing: 0.03em;
+  opacity: 0.86;
 }
 
 .footer-contact-label {
@@ -716,21 +706,36 @@
   letter-spacing: 0.01em;
 }
 
-.footer-github-logo {
-  display: inline-block;
-  margin-top: 14px;
+.footer-social-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  margin-top: 10px;
+}
+
+.footer-social-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   color: white;
   font-size: 58px;
   line-height: 1;
   text-decoration: none;
 }
 
-.footer-github-logo:hover {
+.footer-social-logo:hover {
   opacity: 0.85;
 }
 
-.footer-github-logo ion-icon {
+.footer-social-logo ion-icon {
   font-size: inherit;
+}
+
+.footer-copyright {
+  margin: 34px 0 0;
+  color: var(--muted);
+  font-size: clamp(0.88rem, 2vw, 1rem);
 }
 
 @media screen and (max-width: 1000px) {
@@ -853,8 +858,15 @@
     width: min(560px, 95%);
   }
 
-  .footer-github-logo {
+  .footer-social-block {
+    width: min(560px, 95%);
+  }
+
+  .footer-social-row {
     margin-top: 12px;
+  }
+
+  .footer-social-logo {
     font-size: 52px;
   }
 }
