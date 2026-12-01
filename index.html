@@ -141,16 +141,19 @@
     <div class="footer-social-block">
       <p class="footer-social-label">Socials</p>
       <div class="footer-social-row">
-        <a class="footer-social-logo" href="https://github.com/spxxkyy" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
-          <ion-icon name="logo-github"></ion-icon>
+        <a class="footer-social-logo" href="https://github.com/spxxkyy" target="_blank" rel="noopener noreferrer" aria-label="Visit Everdark on GitHub" title="" data-tooltip="Visit Everdark on GitHub">
+          <ion-icon name="logo-github" aria-hidden="true"></ion-icon>
         </a>
-        <a class="footer-social-logo" href="https://discord.gg/ttb2UkKdaY" target="_blank" rel="noopener noreferrer" aria-label="Join the official Everdark Discord">
-          <ion-icon name="logo-discord"></ion-icon>
+        <a class="footer-social-logo" href="https://discord.gg/ttb2UkKdaY" target="_blank" rel="noopener noreferrer" aria-label="Join the official Everdark Server" title="" data-tooltip="Join the official Everdark Server">
+          <ion-icon name="logo-discord" aria-hidden="true"></ion-icon>
         </a>
-        <a class="footer-social-logo" href="https://x.com/Everdarkdotcom?s=20" target="_blank" rel="noopener noreferrer" aria-label="Everdark on X">
-          <ion-icon name="logo-twitter"></ion-icon>
+        <a class="footer-social-logo" href="https://x.com/Everdarkdotcom?s=20" target="_blank" rel="noopener noreferrer" aria-label="Check out Everdark on X" title="" data-tooltip="Check out Everdark on X">
+          <svg class="footer-social-x" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+            <path d="M9.333 6.929 14.546 1H13.31L8.783 6.147 5.169 1H1l5.466 7.783L1 15h1.235l4.779-5.436L10.83 15H15zM7.641 8.852l-.554-.776L2.68 1.911h1.898l3.557 4.977.552.776 4.623 6.47h-1.897z"/>
+          </svg>
         </a>
       </div>
+      <p class="discord-member-count" id="discord-member-count" aria-live="polite">Loading Discord member count...</p>
     </div>
     <div class="footer-contact-block">
       <p class="footer-contact-label">Got questions? Feel free to contact me at:</p>
@@ -159,6 +162,34 @@
     <p class="footer-copyright">© 2026 Everdark. All rights reserved.</p>
   </footer>
 </main>
+
+<script>
+  const discordMemberCount = document.getElementById('discord-member-count');
+
+  fetch('https://discord.com/api/v10/invites/ttb2UkKdaY?with_counts=true&with_expiration=true')
+    .then(response => {
+      if (!response.ok) {
+        throw new Error(`Discord API returned HTTP ${response.status}`);
+      }
+
+      return response.json();
+    })
+    .then(invite => {
+      const count = invite.profile && invite.profile.member_count;
+      if (!Number.isInteger(count) || count < 0) {
+        throw new Error('Discord invite response did not contain a valid member count');
+      }
+
+      const total = document.createElement('strong');
+      total.textContent = new Intl.NumberFormat().format(count);
+      discordMemberCount.textContent = 'Total members in the server: ';
+      discordMemberCount.appendChild(total);
+    })
+    .catch(error => {
+      console.error('Unable to load the Discord member count.', error);
+      discordMemberCount.textContent = 'Discord member count is currently unavailable.';
+    });
+</script>
 
 </body>
 </html>

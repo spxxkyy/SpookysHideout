@@ -15,6 +15,9 @@ body {
   font-family: 'Fredoka One', cursive;
   font-size: 28px;
   color: white;
+  background: radial-gradient(ellipse at center, rgba(20, 20, 20, 0.98) 0%, rgba(20, 20, 20, 0.9) 55%, rgba(20, 20, 20, 0) 100%);
+  border: 0;
+  box-shadow: none;
   cursor: pointer;
   padding: 6px 10px;
   display: inline-block;
