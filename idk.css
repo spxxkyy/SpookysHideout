@@ -671,14 +671,6 @@
   text-align: center;
 }
 
-.footer-contact-block {
-  margin-top: 18px;
-  padding-top: 14px;
-  width: min(560px, 92%);
-  margin-left: auto;
-  margin-right: auto;
-}
-
 .footer-social-block {
   width: min(560px, 92%);
   margin: 0 auto;
@@ -693,19 +685,6 @@
   opacity: 0.86;
 }
 
-.footer-contact-label {
-  margin: 0;
-  font-size: clamp(0.95rem, 2vw, 1.05rem);
-  letter-spacing: 0.03em;
-  opacity: 0.86;
-}
-
-.footer-contact-email {
-  margin: 8px 0 0;
-  font-size: clamp(1rem, 2.1vw, 1.12rem);
-  letter-spacing: 0.01em;
-}
-
 .footer-social-row {
   display: flex;
   justify-content: center;
@@ -715,48 +694,20 @@
 }
 
 .footer-social-logo {
-  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: white;
+  color: #fff;
   font-size: 58px;
   line-height: 1;
   text-decoration: none;
 }
 
-.footer-social-logo::after {
-  position: absolute;
-  z-index: 1;
-  bottom: calc(100% + 8px);
-  left: 50%;
-  padding: 10px 24px;
-  border: 0;
-  background: radial-gradient(ellipse at center, rgba(16, 16, 16, 0.98) 0%, rgba(16, 16, 16, 0.9) 55%, rgba(16, 16, 16, 0) 100%);
-  box-shadow: none;
-  color: #fff;
-  content: attr(data-tooltip);
-  font-family: inherit;
-  font-size: 0.82rem;
-  line-height: 1.3;
-  white-space: nowrap;
-  pointer-events: none;
-  opacity: 0;
-  visibility: hidden;
-  transform: translate(-50%, 4px);
-  transition: opacity 140ms ease, transform 140ms ease, visibility 140ms ease;
-}
-
-.footer-social-logo:hover::after,
-.footer-social-logo:focus-visible::after {
-  opacity: 1;
-  visibility: visible;
-  transform: translate(-50%, 0);
-}
-
 .footer-social-logo:hover ion-icon,
-.footer-social-logo:hover .footer-social-x {
-  opacity: 0.85;
+.footer-social-logo:hover .footer-social-x,
+.footer-social-logo:focus-visible ion-icon,
+.footer-social-logo:focus-visible .footer-social-x {
+  transform: scale(1.12);
 }
 
 .footer-social-logo:focus-visible {
@@ -768,6 +719,11 @@
 .footer-social-x {
   font-size: inherit;
   pointer-events: none;
+  transition: transform 160ms ease;
+}
+
+.footer-social-logo ion-icon {
+  color: #fff;
 }
 
 .footer-social-x {
@@ -787,6 +743,14 @@
   font-size: 1.15em;
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+
+.discord-invite-copy {
+  max-width: 380px;
+  margin: 8px auto 0;
+  color: var(--muted);
+  font-size: clamp(0.85rem, 1.8vw, 0.95rem);
+  line-height: 1.4;
 }
 
 .footer-copyright {
@@ -910,11 +874,6 @@
     text-align: center;
   }
 
-  .footer-contact-block {
-    padding-top: 12px;
-    width: min(560px, 95%);
-  }
-
   .footer-social-block {
     width: min(560px, 95%);
   }
@@ -929,7 +888,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .footer-social-logo::after {
+  .footer-social-logo ion-icon,
+  .footer-social-x {
     transition: none;
   }
 
